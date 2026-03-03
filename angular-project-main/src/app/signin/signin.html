@@ -1,0 +1,33 @@
+<div class="container-">
+  <div class="col-10 mx-auto shadow my-5">
+    <h4 class="text-center">Sign In</h4>
+    <div class="mx-auto shadow my-5">
+      <div class="p-5">
+        <div>
+          <div class="p-3">
+            <input
+              type="email"
+              placeholder="Email"
+              class="form-control mb-3"
+              [(ngModel)]="email"
+            />
+            <input
+              type="text"
+              placeholder="Password"
+              class="form-control mb-3"
+              [(ngModel)]="password"
+            />
+          </div>
+          <div class="p-3">
+            <button
+              class="form-control btn btn-outline-dark"
+              (click)="signIn()"
+            >
+              Sign In
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

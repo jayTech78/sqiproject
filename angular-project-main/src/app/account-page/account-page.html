@@ -1,0 +1,54 @@
+<div class="container mt-4">
+
+  <h3>Transaction History</h3>
+
+  <div *ngIf="loading">Loading...</div>
+
+  <table class="table table-bordered table-striped" *ngIf="transactions.length">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Type</th>
+        <th>Description</th>
+        <th>Amount</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let t of transactions"
+          [ngClass]="{
+            'table-danger': t.dc_type === 'debit',
+            'table-success': t.dc_type === 'credit'
+          }">
+
+        <td>{{ t.created_at | date:'short' }}</td>
+
+        <td>
+          <span class="badge"
+                [ngClass]="{
+                  'bg-danger': t.dc_type === 'debit',
+                  'bg-success': t.dc_type === 'credit'
+                }">
+            {{ t.dc_type | uppercase }}
+          </span>
+        </td>
+
+        <td>{{ t.description }}</td>
+
+        <td>
+          <span [style.color]="t.dc_type === 'debit' ? 'red' : 'green'">
+            {{ t.amount | currency:'NGN' }}
+          </span>
+        </td>
+
+        <td>{{ t.status }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!transactions.length && !loading">
+    No transactions found.
+  </p>
+
+</div>
